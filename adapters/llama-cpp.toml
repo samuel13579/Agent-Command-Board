@@ -1,0 +1,21 @@
+id = "llama-cpp"
+name = "llama.cpp server"
+kind = "server"
+description = "The engine under many local tools; llama-server gives an OpenAI-compatible API."
+homepage = "https://github.com/ggml-org/llama.cpp"
+install = "Install llama.cpp, then: llama-server -m <model.gguf>"
+cost = "local"
+verified = true
+
+[detect]
+commands = ["llama-server"]
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:8080"
+api = "openai"
+probe = "/props"
+probe_key = ""
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

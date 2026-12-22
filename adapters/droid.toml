@@ -1,0 +1,22 @@
+id = "droid"
+name = "Factory Droid"
+kind = "cli"
+code = "fd"
+vendor = "Factory"
+description = "Factory's coding agent for the terminal."
+homepage = "https://factory.ai"
+install = "See the homepage for the installer."
+cost = "subscription"
+verified = false
+
+[detect]
+commands = ["droid"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}"]
+headless = ["{exe}", "exec", "{prompt}"]
+
+[skills]
+instructions_file = "AGENTS.md"

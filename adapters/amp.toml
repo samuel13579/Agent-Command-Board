@@ -1,0 +1,22 @@
+id = "amp"
+name = "Amp"
+kind = "cli"
+code = "am"
+vendor = "Sourcegraph"
+description = "Coding agent for the terminal."
+homepage = "https://ampcode.com"
+install = "npm install -g @sourcegraph/amp"
+cost = "mixed"
+verified = false
+
+[detect]
+commands = ["amp"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}"]
+headless = ["{exe}", "-x", "{prompt}"]
+
+[skills]
+instructions_file = "AGENTS.md"

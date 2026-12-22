@@ -1,0 +1,17 @@
+# Codex CLI with a local model: --oss (checked against codex-cli 0.177). For LM Studio add "--local-provider", "lmstudio" to the launch lines in your own copy.
+id = "codex-oss"
+name = "Codex + local model"
+kind = "cli"
+code = "co"
+extends = "codex"
+uses_server = "ollama"
+description = "Codex CLI using a local model through its --oss mode."
+cost = "local"
+verified = true
+
+[launch]
+interactive = ["{exe}", "--oss", "{options}", "{prompt}"]
+headless = ["{exe}", "exec", "--oss", "{options}", "{prompt}"]
+
+[models]
+free_text_hint = "a model on the local server, e.g. gpt-oss:20b"

@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: No private data
+        run: node scripts/check-public.mjs
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: UI
+        working-directory: app
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      # The app only compiles once the acb program it bundles exists (app/src-tauri/binaries, not in git).
+      - name: Board tool
+        working-directory: app
+        env:
+          TAURI_ENV_DEBUG: "true"
+        run: npm run sidecar
+      - name: Rust tests
+        run: cargo test --workspace
+      - name: Lint
+        run: cargo clippy --workspace -- -D warnings

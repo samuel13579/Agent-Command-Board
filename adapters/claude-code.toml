@@ -1,0 +1,73 @@
+# Claude Code (Anthropic). Uses your Claude plan when you log in with it; an API key switches it to per-token billing.
+id = "claude"
+name = "Claude Code"
+kind = "cli"
+code = "cl"
+vendor = "Anthropic"
+description = "Anthropic's coding agent for the terminal."
+homepage = "https://claude.com/claude-code"
+install = "npm install -g @anthropic-ai/claude-code   (or see the homepage for the native installer)"
+cost = "subscription"
+verified = true
+usage_reader = "claude"
+
+[detect]
+commands = ["claude"]
+paths = ["~/.local/bin/claude.exe", "~/.local/bin/claude", "~/.claude/local/claude"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["--model", "{model}"]
+effort = ["--effort", "{effort}"]
+# --permission-mode choices checked against claude --help (2.1.352).
+permissions = [
+  { id = "default", label = "Ask before acting (default)", args = [], level = "ask" },
+  { id = "plan", label = "Plan first, change nothing until you approve", args = ["--permission-mode", "plan"], level = "plan" },
+  { id = "acceptEdits", label = "Accept file edits, ask for commands", args = ["--permission-mode", "acceptEdits"], level = "auto" },
+  { id = "auto", label = "Auto: Claude approves what it judges safe", args = ["--permission-mode", "auto"], level = "auto" },
+  { id = "bypassPermissions", label = "Skip all approvals (risky)", args = ["--permission-mode", "bypassPermissions"], level = "unsafe" },
+]
+approval_patterns = ['Do you want to (proceed|make this edit|create|run|allow)', '❯\s*1\.\s*Yes']
+resume = ["{exe}", "--continue", "{prompt}"]
+
+[models]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+[[models.static]]
+id = "opus"
+label = "Opus (newest)"
+[[models.static]]
+id = "sonnet"
+label = "Sonnet (newest)"
+[[models.static]]
+id = "haiku"
+label = "Haiku (newest)"
+[[models.static]]
+id = "claude-fable-5-2"
+label = "Fable 5.2"
+[[models.static]]
+id = "claude-opus-5-5"
+label = "Opus 5.5"
+[[models.static]]
+id = "claude-sonnet-5-5"
+label = "Sonnet 5.5"
+[[models.static]]
+id = "claude-haiku-5-5"
+label = "Haiku 5.5"
+
+[skills]
+dir = "~/.claude/skills"
+project_dir = ".claude/skills"
+instructions_file = "CLAUDE.md"
+
+[paid]
+env = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY"]
+[[paid.files]]
+path = "~/.claude/settings.json"
+pattern = '"apiKeyHelper"|"(ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|CLAUDE_CODE_USE_BEDROCK|CLAUDE_CODE_USE_VERTEX)"\s*:'
+why = "API key or cloud billing set in ~/.claude/settings.json"
+[[paid.files]]
+path = "~/.claude.json"
+pattern = '"primaryApiKey"\s*:\s*"[^"]'
+why = "logged in with a Console API key (run /login with your Claude plan)"

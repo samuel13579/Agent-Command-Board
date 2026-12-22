@@ -1,0 +1,21 @@
+id = "vllm"
+name = "vLLM"
+kind = "server"
+description = "Fast model server for GPUs (mostly Linux)."
+homepage = "https://docs.vllm.ai"
+install = "pip install vllm, then: vllm serve <model>"
+cost = "local"
+verified = true
+
+[detect]
+commands = ["vllm"]
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:8000"
+api = "openai"
+probe = "/version"
+probe_key = "version"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

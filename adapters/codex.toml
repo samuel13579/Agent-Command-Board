@@ -1,0 +1,65 @@
+# OpenAI Codex CLI. Uses your ChatGPT plan when logged in with it; an API key switches it to per-token billing.
+id = "codex"
+name = "Codex CLI"
+kind = "cli"
+code = "cx"
+vendor = "OpenAI"
+description = "OpenAI's coding agent for the terminal."
+homepage = "https://github.com/openai/codex"
+install = "npm install -g @openai/codex"
+cost = "subscription"
+verified = true
+usage_reader = "codex"
+
+[detect]
+commands = ["codex"]
+paths = ["%LOCALAPPDATA%/Programs/OpenAI/Codex/bin/codex.exe"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "{prompt}"]
+headless = ["{exe}", "exec", "{options}", "{prompt}"]
+model = ["--model", "{model}"]
+effort = ["-c", "model_reasoning_effort={effort}"]
+# -s / -a values checked against codex --help (0.177).
+permissions = [
+  { id = "default", label = "Ask when needed (default)", args = [], level = "ask" },
+  { id = "read-only", label = "Read-only: look and plan, change nothing", args = ["-s", "read-only"], level = "plan" },
+  { id = "workspace", label = "Edit the project, ask for anything else", args = ["-s", "workspace-write", "-a", "on-request"], level = "ask" },
+  { id = "no-ask", label = "Never ask, but stay inside the project", args = ["-s", "workspace-write", "-a", "never"], level = "unsafe" },
+  { id = "danger", label = "Skip approvals and sandbox (risky)", args = ["--dangerously-bypass-approvals-and-sandbox"], level = "unsafe" },
+]
+approval_patterns = ['Would you like to (run|make|apply)', 'Yes, proceed']
+resume = ["{exe}", "resume", "--last", "{prompt}"]
+
+[models]
+efforts = ["low", "medium", "high"]
+[models.json_file]
+path = "~/.codex/models_cache.json"
+list = "models"
+id = "slug"
+label = "display_name"
+efforts = "supported_reasoning_levels.effort"
+filter_key = "visibility"
+filter_value = "list"
+sort_key = "priority"
+
+[skills]
+dir = "~/.agents/skills"
+project_dir = ".agents/skills"
+instructions_file = "AGENTS.md"
+
+[paid]
+env = ["OPENAI_API_KEY", "CODEX_API_KEY"]
+[[paid.files]]
+path = "~/.codex/config.toml"
+pattern = '(?m)^\s*preferred_auth_method\s*=\s*"apikey"|(?m)^\s*env_key\s*='
+why = "API-key billing set in ~/.codex/config.toml"
+[[paid.files]]
+path = "~/.codex/auth.json"
+pattern = '"OPENAI_API_KEY"\s*:\s*"[^"]'
+why = "an API key is stored in ~/.codex/auth.json"
+[paid.login_file]
+path = "~/.codex/auth.json"
+pattern = '"auth_mode"\s*:\s*"chatgpt"'
+why = "not logged in with the ChatGPT plan (run: codex login)"

@@ -1,0 +1,21 @@
+id = "kiro"
+name = "Kiro CLI"
+kind = "cli"
+code = "kr"
+vendor = "AWS"
+description = "Kiro's coding agent for the terminal."
+homepage = "https://kiro.dev"
+install = "See the homepage for the installer."
+cost = "subscription"
+verified = false
+
+[detect]
+commands = ["kiro-cli"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}", "chat"]
+
+[skills]
+instructions_file = "AGENTS.md"

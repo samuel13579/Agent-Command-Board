@@ -1,0 +1,37 @@
+id = "gemini"
+name = "Gemini CLI"
+kind = "cli"
+code = "gm"
+vendor = "Google"
+description = "Google's open-source coding agent for the terminal."
+homepage = "https://github.com/google-gemini/gemini-cli"
+install = "npm install -g @google/gemini-cli"
+cost = "mixed"
+verified = true
+
+[detect]
+commands = ["gemini"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "-i", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["-m", "{model}"]
+# --approval-mode values from Gemini CLI docs (not yet checked on a real install).
+permissions = [
+  { id = "default", label = "Ask before acting (default)", args = [], level = "ask" },
+  { id = "auto_edit", label = "Accept file edits, ask for commands", args = ["--approval-mode", "auto_edit"], level = "auto" },
+  { id = "yolo", label = "Skip all approvals (risky)", args = ["--approval-mode", "yolo"], level = "unsafe" },
+]
+approval_patterns = ['Allow execution', 'Apply this change\?']
+
+[models]
+free_text_hint = "a Gemini model id; leave empty for the CLI's default"
+
+[skills]
+dir = "~/.gemini/skills"
+project_dir = ".gemini/skills"
+instructions_file = "GEMINI.md"
+
+[paid]
+env = ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI"]

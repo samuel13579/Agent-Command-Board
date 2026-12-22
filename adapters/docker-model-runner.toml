@@ -1,0 +1,21 @@
+id = "docker-model-runner"
+name = "Docker Model Runner"
+kind = "server"
+description = "Runs models through Docker Desktop."
+homepage = "https://docs.docker.com/ai/model-runner/"
+install = "Docker Desktop: enable Model Runner with host TCP access."
+cost = "local"
+verified = true
+
+[detect]
+commands = []
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:12434"
+api = "openai"
+probe = "/engines/v1/models"
+probe_key = "data"
+models_path = "/engines/v1/models"
+chat_path = "/engines/v1/chat/completions"

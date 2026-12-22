@@ -1,0 +1,21 @@
+id = "ollama"
+name = "Ollama"
+kind = "server"
+description = "Runs open models on your computer. The most popular way to run local models."
+homepage = "https://ollama.com"
+install = "Download from ollama.com, then: ollama pull qwen3-coder"
+cost = "local"
+verified = true
+
+[detect]
+commands = ["ollama"]
+paths = ["%LOCALAPPDATA%/Programs/Ollama/ollama.exe", "/usr/local/bin/ollama", "/Applications/Ollama.app"]
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:11434"
+api = "ollama"
+probe = "/api/version"
+probe_key = "version"
+models_path = "/api/tags"
+chat_path = "/v1/chat/completions"

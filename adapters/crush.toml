@@ -1,0 +1,22 @@
+id = "crush"
+name = "Crush"
+kind = "cli"
+code = "cr"
+vendor = "Charm"
+description = "Open-source coding agent for the terminal; works with many providers and local models."
+homepage = "https://github.com/charmbracelet/crush"
+install = "npm install -g @charmland/crush"
+cost = "mixed"
+verified = false
+
+[detect]
+commands = ["crush"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}"]
+headless = ["{exe}", "run", "{prompt}"]
+
+[skills]
+instructions_file = "AGENTS.md"

@@ -1,0 +1,21 @@
+id = "koboldcpp"
+name = "KoboldCpp"
+kind = "server"
+description = "Single-file local model runner with an OpenAI-compatible API."
+homepage = "https://github.com/LostRuins/koboldcpp"
+install = "Download koboldcpp and start it with a model."
+cost = "local"
+verified = true
+
+[detect]
+commands = ["koboldcpp"]
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:5001"
+api = "openai"
+probe = "/api/extra/version"
+probe_key = "result"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

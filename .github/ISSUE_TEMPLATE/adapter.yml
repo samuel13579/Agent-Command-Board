@@ -1,0 +1,23 @@
+name: Tool support (adapter)
+description: Add a tool, or fix one whose flags changed
+labels: [adapter]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool, its version and homepage
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or missing?
+      description: For a changed flag, paste the matching lines of the tool's `--help`.
+    validations:
+      required: true
+  - type: textarea
+    id: toml
+    attributes:
+      label: Your adapter file, if you have one that works
+      description: See docs/adapters.md. Leave out keys and private addresses.
+      render: toml

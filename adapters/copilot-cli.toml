@@ -1,0 +1,35 @@
+# Flags checked against copilot --help (1.0.108).
+id = "copilot"
+name = "GitHub Copilot CLI"
+kind = "cli"
+code = "cp"
+vendor = "GitHub"
+description = "GitHub Copilot's coding agent for the terminal."
+homepage = "https://github.com/github/copilot-cli"
+install = "npm install -g @github/copilot"
+cost = "subscription"
+verified = true
+
+[detect]
+commands = ["copilot"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "-i", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["--model", "{model}"]
+effort = ["--reasoning-effort", "{effort}"]
+permissions = [
+  { id = "default", label = "Ask before acting (default)", args = [], level = "ask" },
+  { id = "plan", label = "Plan first", args = ["--plan"], level = "plan" },
+  { id = "allow-all", label = "Run every tool without asking (risky)", args = ["--allow-all-tools"], level = "unsafe" },
+]
+
+[models]
+efforts = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+free_text_hint = "a model your Copilot plan offers (or auto); leave empty for the default"
+
+[skills]
+dir = "~/.copilot/skills"
+project_dir = ".github/skills"
+instructions_file = "AGENTS.md"

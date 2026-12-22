@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Agent Command Board",
+  "mainBinaryName": "agent-command-board",
+  "version": "0.2.0",
+  "identifier": "io.github.agentcommandboard.desktop",
+  "build": {
+    "beforeDevCommand": "node scripts/sidecar.mjs && npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "node scripts/sidecar.mjs && npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Agent Command Board",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob: asset: http://asset.localhost preview: http://preview.localhost https: http:; style-src 'self' 'unsafe-inline'; frame-src 'self' data: blob: preview: http://preview.localhost; object-src 'self' data: blob: preview: http://preview.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "license": "AGPL-3.0-or-later",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Dispatch work to AI coding agents and local models, and watch them coordinate.",
+    "longDescription": "Agent Command Board finds the AI tools on your computer (coding agents like Claude Code, Codex, Gemini CLI, opencode, and local model servers like Ollama or LM Studio), sends them tasks, runs them in terminal tabs, and shows their shared board: questions, votes and results.",
+    "category": "DeveloperTool",
+    "externalBin": [
+      "binaries/acb"
+    ]
+  }
+}

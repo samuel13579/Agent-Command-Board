@@ -1,0 +1,17 @@
+# Claude Code driven by a model on your own computer, through a server that speaks the Anthropic Messages API
+# (Ollama 0.14+, LM Studio, llama.cpp). No cloud account and no cost; quality depends on the local model.
+id = "claude-local"
+name = "Claude Code + local model"
+kind = "cli"
+code = "lc"
+extends = "claude"
+uses_server = "ollama"
+description = "Claude Code using a local model from Ollama, LM Studio or llama.cpp."
+cost = "local"
+verified = true
+
+[launch]
+env = { ANTHROPIC_BASE_URL = "{endpoint}", ANTHROPIC_AUTH_TOKEN = "local", ANTHROPIC_API_KEY = "" }
+
+[models]
+free_text_hint = "a model on the local server, e.g. qwen3-coder"

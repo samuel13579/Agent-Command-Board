@@ -1,0 +1,86 @@
+# Cloud model APIs, found by their usual environment variables. Billed per token: the app warns before use and
+# blocks them entirely when "subscription only" is on. Detection only checks that a variable is set; keys are never
+# shown, logged or sent anywhere except to that provider when you chat with it.
+id = "cloud"
+name = "Cloud model APIs"
+kind = "api"
+description = "Model APIs reached with an API key (billed per token)."
+cost = "api"
+verified = true
+
+[[providers]]
+id = "anthropic"
+name = "Anthropic API"
+env = ["ANTHROPIC_API_KEY"]
+base_url = "https://api.anthropic.com/v1"
+homepage = "https://console.anthropic.com"
+
+[[providers]]
+id = "openai"
+name = "OpenAI API"
+env = ["OPENAI_API_KEY"]
+base_url = "https://api.openai.com/v1"
+homepage = "https://platform.openai.com"
+
+[[providers]]
+id = "gemini"
+name = "Google Gemini API"
+env = ["GEMINI_API_KEY", "GOOGLE_API_KEY"]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+homepage = "https://aistudio.google.com"
+
+[[providers]]
+id = "openrouter"
+name = "OpenRouter"
+env = ["OPENROUTER_API_KEY"]
+base_url = "https://openrouter.ai/api/v1"
+homepage = "https://openrouter.ai"
+
+[[providers]]
+id = "groq"
+name = "Groq"
+env = ["GROQ_API_KEY"]
+base_url = "https://api.groq.com/openai/v1"
+homepage = "https://console.groq.com"
+
+[[providers]]
+id = "mistral"
+name = "Mistral"
+env = ["MISTRAL_API_KEY"]
+base_url = "https://api.mistral.ai/v1"
+homepage = "https://console.mistral.ai"
+
+[[providers]]
+id = "deepseek"
+name = "DeepSeek"
+env = ["DEEPSEEK_API_KEY"]
+base_url = "https://api.deepseek.com/v1"
+homepage = "https://platform.deepseek.com"
+
+[[providers]]
+id = "xai"
+name = "xAI"
+env = ["XAI_API_KEY"]
+base_url = "https://api.x.ai/v1"
+homepage = "https://console.x.ai"
+
+[[providers]]
+id = "together"
+name = "Together AI"
+env = ["TOGETHER_API_KEY"]
+base_url = "https://api.together.xyz/v1"
+homepage = "https://api.together.ai"
+
+[[providers]]
+id = "fireworks"
+name = "Fireworks AI"
+env = ["FIREWORKS_API_KEY"]
+base_url = "https://api.fireworks.ai/inference/v1"
+homepage = "https://fireworks.ai"
+
+[[providers]]
+id = "cerebras"
+name = "Cerebras"
+env = ["CEREBRAS_API_KEY"]
+base_url = "https://api.cerebras.ai/v1"
+homepage = "https://cloud.cerebras.ai"

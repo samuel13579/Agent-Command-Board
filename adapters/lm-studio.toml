@@ -1,0 +1,21 @@
+id = "lm-studio"
+name = "LM Studio"
+kind = "server"
+description = "Desktop app to download and run local models, with a local server."
+homepage = "https://lmstudio.ai"
+install = "Download from lmstudio.ai, load a model, then start the server (Developer tab)."
+cost = "local"
+verified = true
+
+[detect]
+commands = ["lms"]
+paths = ["~/.lmstudio/bin/lms.exe", "~/.lmstudio/bin/lms", "%LOCALAPPDATA%/Programs/LM Studio/LM Studio.exe", "/Applications/LM Studio.app"]
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:1234"
+api = "openai"
+probe = "/v1/models"
+probe_key = "data"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

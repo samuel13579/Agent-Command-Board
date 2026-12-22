@@ -1,0 +1,21 @@
+id = "text-generation-webui"
+name = "Text Generation WebUI"
+kind = "server"
+description = "Popular web UI for local models (oobabooga), with an OpenAI-compatible API."
+homepage = "https://github.com/oobabooga/text-generation-webui"
+install = "Start it with --api."
+cost = "local"
+verified = true
+
+[detect]
+commands = []
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:5000"
+api = "openai"
+probe = "/v1/models"
+probe_key = "data"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

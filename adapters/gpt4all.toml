@@ -1,0 +1,21 @@
+id = "gpt4all"
+name = "GPT4All"
+kind = "server"
+description = "Desktop app for local models, with an optional API server."
+homepage = "https://www.nomic.ai/gpt4all"
+install = "Download GPT4All and enable its API server in settings."
+cost = "local"
+verified = true
+
+[detect]
+commands = []
+paths = ["%LOCALAPPDATA%/Programs/nomic.ai/GPT4ALL/bin/chat.exe", "/Applications/GPT4All.app"]
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:4891"
+api = "openai"
+probe = "/v1/models"
+probe_key = "data"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

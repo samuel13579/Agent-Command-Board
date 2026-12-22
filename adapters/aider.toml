@@ -1,0 +1,27 @@
+id = "aider"
+name = "Aider"
+kind = "cli"
+code = "ai"
+description = "AI pair programming in your terminal; works with most providers and local models."
+homepage = "https://aider.chat"
+install = "python -m pip install aider-install && aider-install"
+cost = "mixed"
+verified = true
+
+[detect]
+commands = ["aider"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}", "{options}"]
+headless = ["{exe}", "{options}", "--message", "{prompt}"]
+model = ["--model", "{model}"]
+effort = ["--reasoning-effort", "{effort}"]
+
+[models]
+efforts = ["low", "medium", "high"]
+free_text_hint = "e.g. sonnet, gpt-5, ollama_chat/qwen3-coder"
+
+[skills]
+instructions_file = "CONVENTIONS.md"

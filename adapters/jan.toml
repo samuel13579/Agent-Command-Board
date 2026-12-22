@@ -1,0 +1,21 @@
+id = "jan"
+name = "Jan"
+kind = "server"
+description = "Open-source desktop app for local models with a local API."
+homepage = "https://jan.ai"
+install = "Download from jan.ai and turn on its Local API Server."
+cost = "local"
+verified = true
+
+[detect]
+commands = []
+paths = ["%LOCALAPPDATA%/Programs/jan/Jan.exe", "/Applications/Jan.app"]
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:1337"
+api = "openai"
+probe = "/v1/models"
+probe_key = "data"
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

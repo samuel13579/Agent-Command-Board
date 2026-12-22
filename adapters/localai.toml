@@ -1,0 +1,21 @@
+id = "localai"
+name = "LocalAI"
+kind = "server"
+description = "OpenAI-compatible server for many model types."
+homepage = "https://localai.io"
+install = "See localai.io (Docker or binary)."
+cost = "local"
+verified = true
+
+[detect]
+commands = ["local-ai"]
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:8080"
+api = "openai"
+probe = "/readyz"
+probe_key = ""
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

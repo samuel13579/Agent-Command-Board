@@ -1,0 +1,62 @@
+# Rule blocks added to every prompt that has {{rules}}. Switch them on and off in Prompts > Rules, or add your own
+# in <config>/templates/rules.toml with the same layout (same id = replace).
+
+[[rule]]
+id = "try-steps"
+label = "Say how to try it"
+default_on = true
+text = "Before done, post `{{board_cmd}} say {{agent}} note <task or assign id> \"try: <steps>\"`: how {{user}} can see or feel the change in under 2 minutes (what to open, click or run, and what to notice; for backend work a command and the output to expect)."
+
+[[rule]]
+id = "plain-done"
+label = "Plain-language done"
+default_on = true
+text = "The done text starts with one plain sentence a non-programmer understands (what is different for {{user}}), then the files."
+
+[[rule]]
+id = "stay-in-scope"
+label = "Stay in your files"
+default_on = true
+text = "Edit only the files your part needs; ask on the board before touching a file another agent claimed."
+
+[[rule]]
+id = "ask-before-delete"
+label = "Ask before deleting"
+default_on = true
+text = "Ask {{user}} before deleting files, rewriting history or running anything that cannot be undone."
+
+[[rule]]
+id = "no-commit"
+label = "No commits unless asked"
+default_on = true
+text = "Do not commit or push unless {{user}} asks or the project's own instructions say so."
+
+[[rule]]
+id = "runreq"
+label = "Ask to run commands"
+default_on = true
+text = "Need {{user}} to run something you cannot or should not (an install, a login, admin rights, a GUI step)? `{{board_cmd}} runreq {{agent}} \"<folder>\" \"<command>\" \"<why>\"`, then `{{board_cmd}} wait {{agent}}`."
+
+[[rule]]
+id = "no-paid"
+label = "Subscription only (never paid usage)"
+default_on = false
+text = "Never use paid usage: only what {{user}}'s subscriptions cover. No API key, extra usage, credits or any paid fallback. Usage limit reached? Post `{{board_cmd}} out {{agent}} \"plan limit; back at reset\"` and stop. Unfinished work waits; it is never a reason to pay."
+
+[[rule]]
+id = "usage-report"
+label = "Report token usage"
+default_on = false
+text = "At the end, before done: `{{board_cmd}} usage {{agent}} <task or assign id>`."
+
+[[rule]]
+id = "learn"
+label = "Keep your own notes"
+default_on = false
+text = "Update your own skills or notes with what you learned that will help next time."
+
+[[rule]]
+id = "short-records"
+label = "Short board records"
+default_on = true
+text = "Board records are clipped plain English, one point each, at most about 300 characters; longer text goes in the board's notes folder with a pointer."

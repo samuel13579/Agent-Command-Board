@@ -1,0 +1,86 @@
+# Google Antigravity CLI. Uses your Google sign-in; an API key or Vertex switches it to per-token billing.
+id = "antigravity"
+name = "Antigravity CLI"
+kind = "cli"
+code = "ag"
+vendor = "Google"
+description = "Google's coding agent for the terminal (agy)."
+homepage = "https://antigravity.google"
+install = "See the homepage for the installer."
+cost = "subscription"
+verified = true
+usage_reader = "antigravity"
+
+[detect]
+commands = ["agy"]
+paths = ["%LOCALAPPDATA%/agy/bin/agy.exe", "~/.local/bin/agy"]
+# no version_args: only ever started on purpose
+
+[launch]
+interactive = ["{exe}", "{options}", "-i", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["--model", "{model}"]
+effort = ["--effort", "{effort}"]
+resume = ["{exe}", "--continue", "-i", "{prompt}"]
+permissions = [
+  { id = "default", label = "Ask before acting (default)", args = [], level = "ask" },
+  { id = "plan", label = "Plan first, change nothing until you approve", args = ["--mode", "plan"], level = "plan" },
+  { id = "acceptEdits", label = "Accept file edits, ask for commands", args = ["--mode", "accept-edits"], level = "auto" },
+  { id = "auto", label = "Auto: Antigravity approves what it judges safe", args = ["--mode", "auto"], level = "auto" },
+  { id = "bypassPermissions", label = "Skip all approvals (risky)", args = ["--dangerously-skip-permissions"], level = "unsafe" },
+]
+approval_patterns = [
+  '(?i)yes,\s*(allow once|and always allow|run command|accept this change)',
+  '(?i)no,\s*(deny|reject this change)',
+  '(?i)accept this file edit\?',
+  '(?i)\byour answer:',
+  '(?i)type your (answer|comment|response)',
+  '(?i)enter/esc to cancel',
+  '(?i)approve/reject',
+]
+
+[models]
+group_effort_suffix = true
+command = ["{exe}", "models"]
+[[models.static]]
+id = "gemini-4-neon"
+label = "Gemini Neon"
+efforts = ["low", "medium", "high", "xhigh"]
+[[models.static]]
+id = "gemini-4-carbon"
+label = "Gemini Carbon"
+efforts = ["low", "medium", "high"]
+[[models.static]]
+id = "gemini-helium"
+label = "Gemini Helium"
+efforts = ["low", "medium", "high", "xhigh"]
+[[models.static]]
+id = "gemini-4-hydrogen"
+label = "Gemini Hydrogen"
+efforts = ["low", "medium", "high", "xhigh"]
+[[models.static]]
+id = "gemini-pro-orchestrator-neon"
+label = "Orchestrator (Neon)"
+[[models.static]]
+id = "gemini-pro-orchestrator"
+label = "Orchestrator (Carbon)"
+[[models.static]]
+id = "claude-opus-5-5"
+label = "Claude Opus 5.5"
+efforts = ["low", "medium", "high"]
+[[models.static]]
+id = "claude-sonnet-5-5"
+label = "Claude Sonnet 5.5"
+efforts = ["low", "medium", "high"]
+
+[skills]
+dir = "~/.gemini/antigravity/skills"
+project_dir = ".agents/skills"
+instructions_file = "AGENTS.md"
+
+[paid]
+env = ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI", "GOOGLE_APPLICATION_CREDENTIALS"]
+[[paid.files]]
+path = "~/.gemini/antigravity-cli/settings.json"
+pattern = '"(apiKey|api_key|vertex\w*|billing\w*|useVertexAI)"\s*:'
+why = "API key, Vertex or billing setting in the Antigravity settings"

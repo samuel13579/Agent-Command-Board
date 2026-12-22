@@ -1,0 +1,22 @@
+id = "qwen"
+name = "Qwen Code"
+kind = "cli"
+code = "qw"
+vendor = "Alibaba"
+description = "Coding agent for the terminal tuned for Qwen models."
+homepage = "https://github.com/QwenLM/qwen-code"
+install = "npm install -g @qwen-code/qwen-code"
+cost = "mixed"
+verified = false
+
+[detect]
+commands = ["qwen"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "-i", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["-m", "{model}"]
+
+[skills]
+instructions_file = "QWEN.md"

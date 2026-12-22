@@ -1,0 +1,29 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and OS
+      placeholder: v0.1.6, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `acb doctor`
+      description: It can show folder names from your computer. Remove what you don't want public.
+      render: text

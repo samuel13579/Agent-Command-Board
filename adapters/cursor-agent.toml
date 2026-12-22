@@ -1,0 +1,26 @@
+id = "cursor"
+name = "Cursor CLI"
+kind = "cli"
+code = "cu"
+vendor = "Cursor"
+description = "Cursor's coding agent for the terminal."
+homepage = "https://cursor.com/cli"
+install = "See the homepage for the installer."
+cost = "subscription"
+verified = false
+
+[detect]
+commands = ["cursor-agent"]
+version_args = ["--version"]
+
+[launch]
+interactive = ["{exe}", "{options}", "{prompt}"]
+headless = ["{exe}", "{options}", "-p", "{prompt}"]
+model = ["--model", "{model}"]
+
+[models]
+free_text_hint = "a model your Cursor plan offers; leave empty for the default"
+
+[skills]
+project_dir = ".cursor/skills"
+instructions_file = "AGENTS.md"

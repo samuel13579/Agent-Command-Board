@@ -1,0 +1,22 @@
+id = "goose"
+name = "goose"
+kind = "cli"
+code = "gs"
+vendor = "Block"
+description = "Open-source AI agent; works with many providers and local models."
+homepage = "https://block.github.io/goose"
+install = "See the homepage for the installer."
+cost = "mixed"
+verified = false
+
+[detect]
+commands = ["goose"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}", "session"]
+headless = ["{exe}", "run", "-t", "{prompt}"]
+
+[skills]
+instructions_file = ".goosehints"

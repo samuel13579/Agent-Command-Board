@@ -1,0 +1,21 @@
+id = "litellm"
+name = "LiteLLM proxy"
+kind = "server"
+description = "Gateway giving one OpenAI-compatible API in front of many providers."
+homepage = "https://docs.litellm.ai"
+install = "pip install 'litellm[proxy]', then: litellm --model <model>"
+cost = "local"
+verified = true
+
+[detect]
+commands = ["litellm"]
+paths = []
+# never run: starting a server's command can start the server itself
+
+[server]
+base_url = "http://127.0.0.1:4000"
+api = "openai"
+probe = "/health/liveliness"
+probe_key = ""
+models_path = "/v1/models"
+chat_path = "/v1/chat/completions"

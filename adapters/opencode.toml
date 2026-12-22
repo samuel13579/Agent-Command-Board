@@ -1,0 +1,27 @@
+# opencode works with almost any provider, including local servers (model "ollama/<name>").
+id = "opencode"
+name = "opencode"
+kind = "cli"
+code = "oc"
+description = "Open-source coding agent for the terminal; works with many providers and local models."
+homepage = "https://opencode.ai"
+install = "npm install -g opencode-ai"
+cost = "mixed"
+verified = false
+
+[detect]
+commands = ["opencode"]
+version_args = ["--version"]
+
+[launch]
+prompt_mode = "type"
+interactive = ["{exe}", "{options}"]
+headless = ["{exe}", "run", "{options}", "{prompt}"]
+model = ["-m", "{model}"]
+
+[models]
+free_text_hint = "provider/model, e.g. anthropic/claude-sonnet-5-5 or ollama/qwen3-coder"
+
+[skills]
+project_dir = ".opencode/skills"
+instructions_file = "AGENTS.md"

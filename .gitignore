@@ -1,0 +1,11 @@
+/target
+node_modules/
+/app/dist/
+/app/src-tauri/gen/
+*.log
+.DS_Store
+Thumbs.db
+/app/src-tauri/binaries/
+/target-*/
+
+/.private-words
