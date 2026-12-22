@@ -660,25 +660,15 @@ pub fn prepare_markdown(md: &str, file_path: &Path, fallback_roots: &[PathBuf], 
 
 // ---------- HTML & CSS scanning/rewriting ----------
 
-fn should_rewrite_html_ref(raw: &str) -> bool {
+/// True for references that name a full path on this computer: `file://`, `E:\x`, `/E:/x`, `~/x`, and `/tmp/x` on
+/// Linux and macOS. On Windows a leading `/` only means "from the site root", which `handle` looks up itself.
+fn is_local_abs_ref(raw: &str) -> bool {
     let t = raw.trim();
-    if is_remote_or_special(t) {
-        return false;
-    }
-    let lower = t.to_ascii_lowercase();
-    if lower.starts_with("file://") {
-        return true;
-    }
-    if is_win_drive_abs(t) || t.starts_with("~/") || t.starts_with(r"~\") {
-        return true;
-    }
-    if let Some(after) = t.strip_prefix('/') {
-        if is_win_drive_abs(after) {
-            return true;
-        }
-    }
-    // Relative path with Windows backslashes.
-    t.contains('\\')
+    t.to_ascii_lowercase().starts_with("file://")
+        || is_win_drive_abs(t)
+        || t.starts_with("~/")
+        || t.starts_with(r"~\")
+        || t.strip_prefix('/').is_some_and(|after| cfg!(not(windows)) || is_win_drive_abs(after))
 }
 
 fn rewrite_html_ref_value(
@@ -712,19 +702,11 @@ fn rewrite_html_ref_value(
                 scope.allow_root(parent);
             }
         }
-        if should_rewrite_html_ref(raw) {
-            let lower = raw.trim().to_ascii_lowercase();
-            let is_abs_or_file = lower.starts_with("file://")
-                || is_win_drive_abs(raw.trim())
-                || raw.trim().starts_with("~/")
-                || raw.trim().starts_with(r"~\")
-                || raw.trim().strip_prefix('/').is_some_and(is_win_drive_abs);
-            if is_abs_or_file {
-                return path_to_preview_path(&resolved);
-            }
-            return raw.replace('\\', "/");
+        if is_local_abs_ref(raw) {
+            return path_to_preview_path(&resolved);
         }
-        return raw.to_string();
+        // Relative path, maybe with Windows backslashes.
+        return raw.replace('\\', "/");
     }
     if raw.contains('\\') && !is_win_drive_abs(raw.trim()) {
         return raw.replace('\\', "/");
@@ -1224,8 +1206,9 @@ mod tests {
         }
 
         let abs_win = strip_verbatim_prefix(&std::fs::canonicalize(&rel_img).unwrap());
-        let slash_abs = format!("/{}", abs_win.replace('\\', "/"));
-        let file_url = format!("file:///{}", abs_win.replace('\\', "/").replace(' ', "%20"));
+        // `/E:/x` on Windows, `/tmp/x` elsewhere (never `//tmp/x`, which means another website).
+        let slash_abs = format!("/{}", abs_win.replace('\\', "/").trim_start_matches('/'));
+        let file_url = format!("file://{}", slash_abs.replace(' ', "%20"));
 
         let md = format!(
             "![rel](./img.png)\n\
@@ -1283,7 +1266,7 @@ mod tests {
         mk_file(&ext, b"ext");
 
         let ext_win = strip_verbatim_prefix(&std::fs::canonicalize(&ext).unwrap());
-        let ext_file = format!("file:///{}", ext_win.replace('\\', "/"));
+        let ext_file = format!("file:///{}", ext_win.replace('\\', "/").trim_start_matches('/'));
 
         let html = format!(
             "<html><head><style>.a {{ background: url('{ext_win}'); }}</style></head>\
@@ -1301,7 +1284,7 @@ mod tests {
 
         assert!(out.contains("<img src=\"images/hero.png\">"));
         assert!(!out.contains("images\\hero.png"));
-        assert!(out.contains("src=\"/fs/"));
+        assert_eq!(out.matches("src=\"/fs/").count(), 2, "full path and file:// URL");
         assert!(out.contains("url('/fs/"));
         assert!(out.contains("https://example.com/x.png 2x"));
         assert!(scope.is_allowed(&std::fs::canonicalize(&ext).unwrap()));

@@ -189,7 +189,7 @@ pub fn start(app: AppHandle) {
             }
             prints = next;
             st.seeded.store(true, std::sync::atomic::Ordering::SeqCst);
-            if tick % 2 == 0 {
+            if tick.is_multiple_of(2) {
                 crate::dispatching::advance_plans(&app);
             }
             if changed {

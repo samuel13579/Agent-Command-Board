@@ -152,15 +152,14 @@ pub fn detect_one(a: &Adapter, settings: &Settings, opts: &Options) -> Found {
 
 /// True if the variable is set in this process (or, on Windows, in the user's or machine's environment).
 pub fn env_set(name: &str) -> bool {
-    if std::env::var(name).map(|v| !v.trim().is_empty() && v != "0" && !v.eq_ignore_ascii_case("false")).unwrap_or(false) {
-        return true;
-    }
-    #[cfg(windows)]
-    {
-        return registry_env_names().iter().any(|n| n.eq_ignore_ascii_case(name));
-    }
-    #[allow(unreachable_code)]
-    false
+    std::env::var(name).map(|v| !v.trim().is_empty() && v != "0" && !v.eq_ignore_ascii_case("false")).unwrap_or(false)
+        || registry_env_names().iter().any(|n| n.eq_ignore_ascii_case(name))
+}
+
+/// Only Windows keeps these outside the process.
+#[cfg(not(windows))]
+fn registry_env_names() -> Vec<String> {
+    vec![]
 }
 
 /// Names of the user's and machine's environment variables as stored now (a running app only sees the values

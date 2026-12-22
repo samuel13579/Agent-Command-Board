@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "acb-app"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "acb-core",
  "anyhow",
@@ -24,7 +24,7 @@ dependencies = [
 
 [[package]]
 name = "acb-cli"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "acb-core",
  "anyhow",
@@ -35,7 +35,7 @@ dependencies = [
 
 [[package]]
 name = "acb-core"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "chrono",
