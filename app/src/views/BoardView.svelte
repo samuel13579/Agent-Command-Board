@@ -6,6 +6,7 @@
   import { botColor, fileLinks, kindClass, KIND_LABEL, time, ago } from "../lib/util";
   import { findLatestUsage, inferModel, inferTask, limitTone, usageHistory } from "../lib/usage";
   import { onAction } from "../lib/keys";
+  import { appendPaths, pasteImages } from "../lib/drop";
   import { loadOptionalSize, loadSize, resizeHandle } from "../lib/resize";
   import DispatchPanel from "../components/DispatchPanel.svelte";
   import BoardSettings from "../components/BoardSettings.svelte";
@@ -555,6 +556,7 @@
             bind:this={msgEl}
             rows="2"
             bind:value={message}
+            use:pasteImages={(p) => (message = appendPaths(message, p))}
             placeholder={replyTo ? "Your reply…" : "Message to the board (agents read it). Start with @name to address one."}
             onkeydown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } }}
           ></textarea>
@@ -623,7 +625,7 @@
                 <button class="chip filechip" onclick={() => openPreview(l, app.board, q.rec.id)}>📄 {l.split(/[\\/]/).pop()}</button>
               {/each}
               <div class="row">
-                <input class="grow" bind:value={answers[q.rec.id]} placeholder="Your answer…" onkeydown={(e) => e.key === "Enter" && answer(q.rec.id)} />
+                <input class="grow" bind:value={answers[q.rec.id]} use:pasteImages={(p) => (answers[q.rec.id] = appendPaths(answers[q.rec.id] ?? "", p))} placeholder="Your answer…" onkeydown={(e) => e.key === "Enter" && answer(q.rec.id)} />
                 <button class="primary" onclick={() => answer(q.rec.id)} disabled={!answers[q.rec.id]?.trim()}>Answer</button>
               </div>
             </div>
@@ -827,7 +829,7 @@
 
       <div class="col">
         <div class="section-title" style="margin-bottom: 0">Quick reply</div>
-        <textarea rows="3" bind:value={drawerReply} placeholder="Write a reply to {inspectRec.id}…"></textarea>
+        <textarea rows="3" bind:value={drawerReply} use:pasteImages={(p) => (drawerReply = appendPaths(drawerReply, p))} placeholder="Write a reply to {inspectRec.id}…"></textarea>
         <div class="row">
           <button class="primary" disabled={!drawerReply.trim()} onclick={sendDrawerReply}>Send reply</button>
           {#if inspectRec.kind === "DN"}

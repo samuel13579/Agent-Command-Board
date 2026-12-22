@@ -76,6 +76,10 @@ impl Paths {
     pub fn chats_dir(&self) -> PathBuf {
         self.config.join("chats")
     }
+    /// Pictures pasted into the app; temporary, old ones are removed.
+    pub fn pasted_dir(&self) -> PathBuf {
+        self.config.join("pasted")
+    }
     pub fn logs_dir(&self) -> PathBuf {
         self.config.join("logs")
     }

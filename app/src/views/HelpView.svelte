@@ -65,6 +65,7 @@
       <li>Open your first board (made above, or <button class="small" disabled={!folder} onclick={() => startDemo("solo", firstName)}>make it now</button>). This test task is typed in for you:
         <blockquote>{TEST_TASKS.solo}</blockquote></li>
       <li>Pick one agent on the right, optionally a model and thinking level, and press <b>Dispatch</b> (or Ctrl+Enter). <b>Preview prompt</b> first shows exactly what it will get.</li>
+      <li>Something to show? Take a screenshot or copy an image and press <b>Ctrl+V</b> in the task box. It also works in chat, board messages and an agent's terminal tab. Pasted pictures are temporary files, removed after 14 days.</li>
       <li>A terminal tab opens at the bottom with the agent working. Approve what it asks there, like you would in your own terminal.</li>
       <li>Watch the board: it joins, works, and posts <b>done</b>. Rate it 1-10 (hover the done line → rate).</li>
     </ol>

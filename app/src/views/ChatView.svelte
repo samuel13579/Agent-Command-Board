@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { dropFiles, addPaths, isImage, baseName } from "../lib/drop";
+  import { dropFiles, pasteImages, thumbOf, addPaths, isImage, baseName } from "../lib/drop";
   import { api, errText, on, type ModelInfo, type SavedChat } from "../lib/api";
   import { ask, app, detect, fail } from "../lib/state.svelte";
   import { markdown, uid } from "../lib/util";
@@ -58,7 +58,7 @@
 
   async function scroll() { await tick(); msgsEl?.scrollTo({ top: msgsEl.scrollHeight }); }
 
-  // Files dropped on the message box, sent with the next message (images as pictures, text files inline).
+  // Files dropped on (or pictures pasted into) the message box, sent with the next message (images as pictures, text files inline).
   let files: string[] = $state([]);
 
   async function send() {
@@ -175,11 +175,11 @@
 
     {#if files.length}
       <div class="row wrap fchips pending">
-        {#each files as f (f)}<span class="chip small" title={f}>{isImage(f) ? "🖼" : "📄"} {baseName(f)}<button class="ghost tiny" aria-label="Remove {baseName(f)}" onclick={() => (files = files.filter((x) => x !== f))}>✕</button></span>{/each}
+        {#each files as f (f)}<span class="chip small" title={f}>{#if thumbOf(f)}<img class="thumb" src={thumbOf(f)} alt="" />{:else}{isImage(f) ? "🖼" : "📄"}{/if} {baseName(f)}<button class="ghost tiny" aria-label="Remove {baseName(f)}" onclick={() => (files = files.filter((x) => x !== f))}>✕</button></span>{/each}
       </div>
     {/if}
-    <div class="input row" use:dropFiles={(paths) => (files = addPaths(files, paths))}>
-      <textarea rows="3" bind:value={input} placeholder="Message… (drop files or images here to attach them)" disabled={!servers.length}
+    <div class="input row" use:dropFiles={(paths) => (files = addPaths(files, paths))} use:pasteImages={(paths) => (files = addPaths(files, paths))}>
+      <textarea rows="3" bind:value={input} placeholder="Message… (paste an image or drop files here to attach them)" disabled={!servers.length}
         onkeydown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } }}></textarea>
       {#if busy}<button onclick={() => api.chatStop(chat.id)}>Stop</button>{:else}<button class="primary" disabled={(!input.trim() && !files.length) || !chat.model} onclick={() => send()}>Send</button>{/if}
     </div>
@@ -188,6 +188,7 @@
 
 <style>
   .fchips { gap: 0.3em; flex-wrap: wrap; margin-top: 0.3em; }
+  .thumb { height: 2.2em; max-width: 5em; object-fit: cover; border-radius: 3px; vertical-align: middle; }
   .fchips.pending { padding: 0.3em 1em 0; }
   .fchips button { padding: 0 0.2em; min-height: 0; }
   .input:global(.drop-over) { outline: 2px dashed var(--c-blue); outline-offset: -4px; }

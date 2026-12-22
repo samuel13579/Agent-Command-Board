@@ -5,6 +5,7 @@ mod chat;
 mod config;
 mod dispatching;
 mod library_cmds;
+mod pasted;
 mod plan;
 mod poller;
 mod preview;
@@ -178,6 +179,8 @@ pub fn run() {
             library_cmds::render_template,
             library_cmds::resolve_board_links,
             library_cmds::preview_file,
+            pasted::save_pasted_image,
+            pasted::take_screenshot,
             pty::pty_spawn,
             pty::pty_shell,
             pty::pty_write,

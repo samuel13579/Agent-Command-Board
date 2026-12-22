@@ -7,7 +7,7 @@
 
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import { dropFiles, addPaths, referenceBlock, isImage, baseName } from "../lib/drop";
+  import { dropFiles, pasteImages, screenshotFor, thumbOf, addPaths, referenceBlock, isImage, baseName } from "../lib/drop";
   import { api, errText, type DispatchRequest, type ModelInfo, type Note, type Skill, type TemplateInfo } from "../lib/api";
   import { app, ask, fail, refreshBoards, rememberDocs, saveSettings, toast, usableAgents } from "../lib/state.svelte";
   import { onAction } from "../lib/keys";
@@ -295,14 +295,18 @@
 
 <div class="card dispatch">
   <div class="row"><h2 class="grow">Dispatch a task</h2>{#if paused}<span class="chip warn">paused</span>{/if}</div>
-  <div class="task-box" use:dropFiles={(paths) => (refs = addPaths(refs, paths))}>
+  <div class="task-box" use:dropFiles={(paths) => (refs = addPaths(refs, paths))} use:pasteImages={(paths) => (refs = addPaths(refs, paths))}>
     <textarea class="task-input" bind:this={taskEl} style:height="{taskHeight}px" bind:value={task} placeholder="What should the agents do? e.g. “Add a dark mode toggle to the settings page and test it.”"
       onkeydown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } }}></textarea>
     {#if refs.length}
       <div class="refs row wrap">
-        {#each refs as r (r)}<span class="chip small ref" title={r}>{isImage(r) ? "🖼" : "📄"} {baseName(r)}<button class="ghost tiny" aria-label="Remove {baseName(r)}" onclick={() => (refs = refs.filter((x) => x !== r))}>✕</button></span>{/each}
+        {#each refs as r (r)}<span class="chip small ref" title={r}>{#if thumbOf(r)}<img class="thumb" src={thumbOf(r)} alt="" />{:else}{isImage(r) ? "🖼" : "📄"}{/if} {baseName(r)}<button class="ghost tiny" aria-label="Remove {baseName(r)}" onclick={() => (refs = refs.filter((x) => x !== r))}>✕</button></span>{/each}
       </div>
-    {:else}<div class="tiny faint drophint">Drop files or images here to give the agents references.</div>{/if}
+    {/if}
+    <div class="row drophint">
+      <span class="tiny faint grow">Paste a screenshot or copied image, or drop files here, to give the agents references.</span>
+      <button class="outline small" title="Select an area of the screen, then paste it here" onclick={() => screenshotFor(taskEl)}>📷 Screenshot</button>
+    </div>
     {#if recentFiles.length || recentNotes.length}
       <select class="recent small" aria-label="Add a recent document" value="" onchange={(e) => { const el = e.target as HTMLSelectElement; if (el.value) refs = addPaths(refs, [el.value]); el.value = ""; }}>
         <option value="">＋ Recent documents…</option>
@@ -457,6 +461,7 @@
   .refs { gap: 0.3em; margin-top: 0.3em; flex-wrap: wrap; }
   .ref { display: inline-flex; align-items: center; gap: 0.25em; max-width: 260px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ref button { padding: 0 0.2em; min-height: 0; }
+  .thumb { height: 2.2em; max-width: 5em; object-fit: cover; border-radius: 3px; }
   .drophint { margin-top: 0.2em; }
   .recent { margin-top: 0.3em; max-width: 100%; }
   .dispatch .task-input { resize: none; min-height: 68px; margin-top: 0; }

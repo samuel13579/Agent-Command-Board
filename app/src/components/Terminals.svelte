@@ -6,6 +6,7 @@
   import { app, ask, fail, refreshSessions, showSession, toast, waiting } from "../lib/state.svelte";
   import { onAction } from "../lib/keys";
   import { loadSize, resizeHandle } from "../lib/resize";
+  import { pasteImages, pathText } from "../lib/drop";
 
   const TERM_KEY = "termHeight";
   const TERM_DEFAULT = 320;
@@ -44,6 +45,8 @@
       const fit = new FitAddon();
       term.loadAddon(fit);
       term.open(el);
+      // A pasted picture is saved as a file and its path typed in: agents open it from there.
+      pasteImages(el, (paths) => term.paste(`${pathText(paths)} `));
       term.onData((d) => api.ptyWrite(id, d).catch(() => {}));
       term.onResize(({ cols, rows }) => {
         if (cols >= 10 && rows >= 2) api.ptyResize(id, cols, rows).catch(() => {});
@@ -60,8 +63,9 @@
           if (term.hasSelection()) navigator.clipboard.writeText(term.getSelection()).catch(() => {});
           return false;
         }
-        if (e.ctrlKey && !e.altKey && k === "v") {
-          navigator.clipboard.readText().then((t) => { if (t) api.ptyWrite(id, t).catch(() => {}); }).catch(() => {});
+        // On a Mac paste is Cmd+V, and Ctrl+V belongs to the program in the terminal.
+        if (e.ctrlKey && !e.altKey && k === "v" && !/mac/i.test(navigator.platform)) {
+          // Leave it to the browser's paste event: the terminal takes text from it, pasteImages takes pictures.
           return false;
         }
         return true;

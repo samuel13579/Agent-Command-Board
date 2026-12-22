@@ -1,7 +1,9 @@
-// Drag and drop of files from Explorer / Finder onto parts of the window (task box, chat box).
+// Drag and drop of files from Explorer / Finder onto parts of the window (task box, chat box), and pasting pictures.
 // The desktop app gets real file paths from the window's drag-drop event (HTML drop events carry no paths),
 // so one listener hands each drop to the zone under the pointer. In a plain browser (demo) it does nothing.
 import { getCurrentWebview } from "@tauri-apps/api/webview";
+import { api } from "./api";
+import { fail, toast } from "./state.svelte";
 
 type Zone = { el: HTMLElement; onFiles: (paths: string[]) => void };
 const zones = new Set<Zone>();
@@ -53,6 +55,63 @@ const IMAGE = /\.(png|jpe?g|gif|webp|bmp)$/i;
 export const isImage = (p: string) => IMAGE.test(p);
 export const baseName = (p: string) => p.split(/[\\/]/).pop() || p;
 
+// Small pictures for the chips of images pasted in this session (path -> object URL).
+const thumbs = new Map<string, string>();
+export const thumbOf = (p: string) => thumbs.get(p) ?? "";
+
+/** Pictures in a paste. A copy that also carries text (a cell, a paragraph) is a text paste, so it gives none. */
+function pastedImages(e: ClipboardEvent): File[] {
+  const d = e.clipboardData;
+  if (!d || d.getData("text/plain")) return [];
+  return [...d.files].filter((f) => f.type.startsWith("image/"));
+}
+
+/**
+ * Svelte action: `use:pasteImages={(paths) => ...}`. Pasting a screenshot or a copied image inside the element saves it
+ * as a temporary file and hands over the path; pasting text works as always.
+ */
+export function pasteImages(el: HTMLElement, onImages: (paths: string[]) => void) {
+  let cb = onImages;
+  const onPaste = async (e: ClipboardEvent) => {
+    const images = pastedImages(e);
+    if (!images.length) return;
+    e.preventDefault();
+    e.stopPropagation();
+    // The view can change while the file is written: the picture goes to the box it was pasted into.
+    const give = cb;
+    try {
+      const paths: string[] = [];
+      for (const f of images) {
+        const p = await api.savePastedImage(new Uint8Array(await f.arrayBuffer()));
+        thumbs.set(p, URL.createObjectURL(f));
+        paths.push(p);
+      }
+      give(paths);
+    } catch (err) { fail(err); }
+  };
+  // Capture phase: runs before the terminal's own paste handler.
+  el.addEventListener("paste", onPaste, true);
+  return {
+    update(fn: (paths: string[]) => void) { cb = fn; },
+    destroy() { el.removeEventListener("paste", onPaste, true); },
+  };
+}
+
+/** Paths as text for a message or a terminal; quoted when they hold spaces. */
+export const pathText = (paths: string[]) => paths.map((p) => (/\s/.test(p) ? `"${p}"` : p)).join(" ");
+
+/** Adds pasted picture paths to the end of a message. */
+export const appendPaths = (text: string, paths: string[]) => `${text}${text && !/\s$/.test(text) ? " " : ""}${pathText(paths)} `;
+
+/** Opens the system's area screenshot tool and puts the cursor in `box`, so the next Ctrl+V lands there. */
+export async function screenshotFor(box: HTMLElement | undefined) {
+  box?.focus();
+  try {
+    await api.takeScreenshot();
+    toast(`Select an area, then press ${/mac/i.test(navigator.platform) ? "⌘V" : "Ctrl+V"} here to attach it.`, "ok", undefined, 8000);
+  } catch (e) { fail(e); }
+}
+
 /** Adds paths not already in the list. */
 export function addPaths(list: string[], paths: string[]): string[] {
   return [...list, ...paths.filter((p) => !list.includes(p))];
@@ -61,5 +120,5 @@ export function addPaths(list: string[], paths: string[]): string[] {
 /** The reference list appended to a task so every agent opens the files itself. */
 export function referenceBlock(paths: string[]): string {
   if (!paths.length) return "";
-  return `\n\nReference files (dropped in by the user; open and use them, images included):\n${paths.map((p) => `- ${p}`).join("\n")}`;
+  return `\n\nReference files (added by the user; open and use them, images included):\n${paths.map((p) => `- ${p}`).join("\n")}`;
 }

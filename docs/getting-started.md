@@ -69,6 +69,9 @@ What to notice: the answer streams in, with time and tokens per second below it.
 
 2. On the right, tick one agent. Optionally pick its model, thinking level and permission mode (*Ask before acting*
    is the default; *Plan first* makes it show a plan before changing anything). The app remembers your picks.
+   To show the agent something, take a screenshot (or copy an image) and press Ctrl+V in the task box, or drop files
+   on it. Pasting images also works in chat, board messages and agents' terminal tabs. Pasted pictures are kept as
+   temporary files in the app's settings folder (`pasted/`) and removed after 14 days.
 3. Click *Preview prompt* to see exactly what it will receive, then *Dispatch* (or Ctrl+Enter).
 4. A terminal tab opens at the bottom with the agent running. Approve its requests there as you would in your own
    terminal. When it waits for you, the tab flashes and a yellow *needs approval* button appears at the top of the
